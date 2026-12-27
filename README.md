@@ -1,5 +1,9 @@
 # dsh-trip-kit
 
+[![npm version](https://img.shields.io/npm/v/dsh-trip-kit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-trip-kit)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-trip-kit?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-trip-kit?ref=badge)
+
 简体中文 | [English](README-en.md)
 
 **面向 DeepSeek Harness 的多式联运（航班/高铁/博物馆/酒店）行程编排与物理可行性校验插件：确定性拦截国内航班 90 分钟、国际航班 150 分钟、高铁换乘 30–45 分钟缓冲不足、时间重叠与博物馆周一闭馆雷区，支持离线行程缓存与 RFC 5545 `.ics` 导出。**
@@ -33,6 +37,11 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-trip-kit'
 > 帮我校验这份 1 月 4 日北京出差行程（上午 9:00-12:00 国家博物馆，13:00 首都机场飞上海）在物理时间上是否可行，标出所有换乘或闭馆冲突，并导出一个离线 `.ics` 日历文件。
 
 卸载请执行 `dsh plugin --profile <name> remove dsh-trip-kit`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -76,7 +85,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-trip-kit'
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`cordis ^4.0.0`
+- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
 
