@@ -9,7 +9,7 @@
 **面向 DeepSeek Harness 的多式联运（航班/高铁/博物馆/酒店）行程编排与物理可行性校验插件：确定性拦截国内航班 90 分钟、国际航班 150 分钟、高铁换乘 30–45 分钟缓冲不足、时间重叠与博物馆周一闭馆雷区，支持离线行程缓存与 RFC 5545 `.ics` 导出。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero native deps
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero native deps
 <!-- /automd:compat -->
 
 > **双轴隐私边界**：轴1 执行隔离：`Plugin Local-Only`（全部行程校验、离线缓存与 `.ics` 日历生成均在本地运行，零行程隐私上报）；轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（行程段落与可行性冲突告警会进入宿主 LLM 上下文，取决于宿主机模型端点）。
@@ -84,7 +84,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-trip-kit'
 ## 兼容性
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25`
+- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
 - **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ

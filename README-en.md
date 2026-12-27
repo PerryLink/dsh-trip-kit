@@ -6,7 +6,7 @@
 
 <!-- automd:compat -->
 - **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25`
+- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
 - **Data Flow**: Local-first itinerary engine and offline cache (`~/.dsh/trip-kit`); zero booking transactions
 - **License**: Apache-2.0
 <!-- /automd:compat -->
