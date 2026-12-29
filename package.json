@@ -1,6 +1,6 @@
 {
   "name": "dsh-trip-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Multimodal trip orchestrator with physical feasibility validator (flight/HSR buffers, Monday museum closure), offline cache, and RFC 5545 .ics export for DSH",
   "license": "Apache-2.0",
   "author": "PerryLink",
@@ -74,5 +74,13 @@
     "@deepseek-ai/dsh-tools": "0.4.0-alpha.1",
     "@types/node": "^24.0.0",
     "typescript": "^5.8.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/dsh-trip-kit.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-trip-kit#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-trip-kit/issues"
   }
 }
