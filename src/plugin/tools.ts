@@ -75,6 +75,7 @@ export function createTripKitTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return boundedJson(planMultimodalTrip(args))
     },
@@ -99,6 +100,7 @@ export function createTripKitTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return boundedJson(verifyTripFeasibility(args.segments))
     },
@@ -116,6 +118,7 @@ export function createTripKitTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: (args) => args.action === 'load',
     async execute(args) {
       return boundedJson(cacheTripItinerary(args))
     },
@@ -132,6 +135,7 @@ export function createTripKitTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: (args) => !args.outputIcsPath,
     async execute(args) {
       return boundedJson(exportTripIcs(args))
     },
