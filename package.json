@@ -1,6 +1,6 @@
 {
   "name": "dsh-trip-kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Multimodal trip orchestrator with physical feasibility validator (flight/HSR buffers, Monday museum closure), offline cache, and RFC 5545 .ics export for DSH",
   "license": "Apache-2.0",
   "author": "PerryLink",
