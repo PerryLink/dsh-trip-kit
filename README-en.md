@@ -1,89 +1,60 @@
 # dsh-trip-kit
 
-[简体中文](README.md) | English
+[简体中文](README.md) | **English** | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [हिन्दी](README-hi.md) | [Español](README-es.md) | [Português](README-pt.md) | [Français](README-fr.md) | [Deutsch](README-de.md) | [Русский](README-ru.md)
 
-> Multimodal travel itinerary builder with transfer feasibility verification, offline caching, and `.ics` calendar export (`perrylink-trip-kit`).
+**Multimodal trip orchestrator and physical feasibility validator for DeepSeek Harness — deterministically catches domestic flight (90 min), international flight (150 min), and HSR (30–45 min) transfer buffer violations, time overlaps, and Monday museum closures, with offline JSON caching and RFC 5545 `.ics` export.**
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: Local-first itinerary engine and offline cache (`~/.dsh/trip-kit`); zero booking transactions
-- **License**: Apache-2.0
-<!-- /automd:compat -->
-
-## Overview
-
-`dsh-trip-kit` turns high-level travel ideas into realistic, time-checked itineraries. It structures multi-day schedules across flights, high-speed rail, and local transit, verifies minimum transfer buffers so you never miss a connection, caches an offline-ready travel pack, and exports timezone-aware `.ics` calendar events.
+> Compatibility: DSH `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Zero native deps · See [Market Detail (EN)](docs/MARKET-en.md) / [市场详情（中文）](docs/MARKET-zh.md)
 
 ## Quick Start
 
-Install the plugin in DeepSeek Harness:
+1. Install the plugin in your DSH workspace:
 
 ```bash
-dsh plugin add dsh-trip-kit
+dsh plugin --profile <name> add dsh-trip-kit
 ```
 
-Or configure it in `cordis.patch.yml`:
+2. Verify `perrylink-trip-kit` is mounted in your profile:
 
-```yaml
-plugins:
-  perrylink-trip-kit:
-    cacheDir: ~/.dsh/trip-kit
-    minFlightTransferMins: 90
-    minRailTransferMins: 35
+```powershell
+dsh --profile <name> --dump-config | Select-String 'perrylink-trip-kit'
 ```
 
-**First prompt to try**:
-
-> Build a 4-day Tokyo–Kyoto itinerary combining flight arrival and Shinkansen transfer, verify every transfer buffer for feasibility, cache an offline travel summary, and export a timezone-aware `.ics` file.
+Try in chat: `Validate this Jan 4 Beijing business trip (9:00-12:00 National Museum, 13:00 PEK flight to Shanghai) for physical feasibility, flag all transfer or closure conflicts, and export an offline .ics calendar file.`
 
 ## Core Capabilities
 
-- **Multimodal Itinerary Structuring**: Organizes flights, rail, transit, lodging, and daily activities into a unified timeline (`trip_plan_multimodal`).
-- **Transfer Feasibility Checker**: Flags impossible connections, tight airport-to-rail buffers, and timezone/overnight date-line errors (`trip_verify_transfers`).
-- **Offline Trip Pack Caching**: Saves structured itineraries and confirmation references locally for zero-signal access (`trip_cache_itinerary`).
-- **Timezone-Aware `.ics` Export**: Generates clean iCalendar files ready for Apple Calendar, Google Calendar, or Outlook (`trip_export_ics`).
+- **Strict transfer buffer checks**: Enforces **90 min** domestic flight check-in buffer, **150 min** international flight buffer, and **30 min** same-station / **45 min** cross-station HSR transfer buffers.
+- **Monday museum closure guardrail**: Flags Monday museum visits unless `openOnMonday: true` is explicitly set.
+- **Overlap detection**: Pinpoints exact overlap minutes across segments while excluding overnight `kind: 'hotel'` stays from false positives.
+- **Offline cache & RFC 5545 `.ics` export**: Atomically writes local JSON itinerary caches and standard calendar files for iOS, Android, and Outlook.
 
-## How It Works
+## Commands & Tools
 
-1. Assemble legs and daily stops via `trip_plan_multimodal`.
-2. Validate connection buffers and opening-hour conflicts via `trip_verify_transfers`.
-3. Cache the final plan offline (`trip_cache_itinerary`) and export calendar events (`trip_export_ics`).
+Registers four core tools with no standalone Web UI:
 
-## Tools
-
-| Tool | Purpose | Side Effects |
+| Tool | Risk / Access | Purpose |
 | --- | --- | --- |
-| `trip_plan_multimodal` | Build or update a structured multi-day itinerary across transport modes | Writes local itinerary draft |
-| `trip_verify_transfers` | Audit transfer buffers, overlaps, and timezone transitions for feasibility | Read-only |
-| `trip_cache_itinerary` | Save an offline-ready Markdown/JSON travel pack locally | Writes local cache |
-| `trip_export_ics` | Export timezone-aware `.ics` calendar events for all legs and bookings | Writes `.ics` file |
+| `trip_plan_multimodal` | R0 (read-only) | Group flights, HSR, hotels, and sights by date and run feasibility checks |
+| `trip_verify_transfers` | R0 (read-only) | Verify transfer buffers, time overlaps, and Monday museum closures |
+| `trip_cache_itinerary` | R1 (local read/write) | Save or load offline JSON itinerary snapshots for low-connectivity travel |
+| `trip_export_ics` | R1 (local write) | Export validated itineraries as RFC 5545 `.ics` calendar files |
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `cacheDir` | `string` | `~/.dsh/trip-kit` | Local directory for offline travel caches and exports |
-| `minFlightTransferMins` | `number` | `90` | Minimum safe buffer in minutes for airport connections |
-| `minRailTransferMins` | `number` | `35` | Minimum safe buffer in minutes for rail station transfers |
+No extra config keys are required; `cordis.patch.yml` mounts the plugin automatically (Cordis ID: `perrylink-trip-kit`):
 
-## Security & Privacy Boundaries
+```yaml
+- insert:
+    - id: perrylink-trip-kit
+      name: 'dsh-trip-kit'
+```
 
-- **Local-Only Travel Data**: Flight locators, hotel addresses, and personal schedules stay on your machine.
-- **No Unattended Bookings**: Plans and validates itineraries without placing purchases or reservations.
+## Security Boundaries & Limitations
 
-## Compatibility
-
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**Does it handle cross-timezone flights cleanly?**
-Yes. Every leg stores explicit IANA timezone offsets so transfer buffers and `.ics` exports reflect true elapsed time.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Pairs with `dsh-expense-pack` (business travel reimbursement) and `dsh-home-docs` (passport/visa expiry alerts).
+- **Two-axis privacy boundary**: All validation, offline caching, and `.ics` generation run locally (`Plugin Local-Only`); itinerary segments and conflict alerts enter the host LLM context (`Egress: Unknown (Host-Managed)`).
+- **No ticket booking or payments**: Validates scheduled timetables only; always verify live carrier status on travel day.
+- **Ecosystem**: Pairs with `dsh-cal`, `dsh-expense-pack`, and `dsh-keyseam`.
 
 ## Development & License
 
@@ -92,6 +63,4 @@ pnpm install
 pnpm run check
 ```
 
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+Licensed under [Apache-2.0](LICENSE).

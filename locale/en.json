@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Trip Kit",
+    "description": "Multimodal trip orchestrator and physical feasibility validator (flight/HSR transfer buffers, Monday museum closure, overlap detection) with offline cache and RFC 5545 .ics export.",
+    "detail": "docs/MARKET-en.md"
+  }
+}
